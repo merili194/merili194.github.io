@@ -7,18 +7,6 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 // ---------- Aasta jaluses ----------
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ---------- Tallinna kellaaeg navis ----------
-const clock = document.getElementById("clock");
-function updateClock() {
-  clock.textContent = new Intl.DateTimeFormat("et-EE", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Tallinn",
-  }).format(new Date());
-}
-updateClock();
-setInterval(updateClock, 30_000);
-
 // ---------- Nav taust kerimisel ----------
 const nav = document.querySelector(".nav");
 const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
@@ -41,7 +29,6 @@ navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => 
 // ---------- Elementide ilmumine kerimisel ----------
 // Kõrvuti asuvad elemendid saavad väikese viivituse, et tekiks "laine"
 document.querySelectorAll(".hero__title .line").forEach((el, i) => el.style.setProperty("--d", `${i * 0.12}s`));
-document.querySelectorAll(".stats > div").forEach((el, i) => el.style.setProperty("--d", `${i * 0.1}s`));
 document.querySelectorAll(".case__info").forEach((el) => el.style.setProperty("--d", "0.12s"));
 
 const revealObserver = new IntersectionObserver(
@@ -55,36 +42,6 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
 );
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-// ---------- Numbrite üleslugemine (Instagrami statistika) ----------
-function countUp(el) {
-  const target = Number(el.dataset.to);
-  if (reduceMotion) {
-    el.textContent = target.toLocaleString("et-EE");
-    return;
-  }
-  const duration = 1600;
-  const start = performance.now();
-  function tick(now) {
-    const p = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(target * eased).toLocaleString("et-EE");
-    if (p < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}
-
-const countObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      countUp(entry.target);
-      countObserver.unobserve(entry.target);
-    });
-  },
-  { threshold: 0.6 }
-);
-document.querySelectorAll(".count").forEach((el) => countObserver.observe(el));
 
 // ---------- Projektide pildigalerii ----------
 // Iga projekti pildid galeriis. Järjekord loeb: data-index="0" on esimene pilt jne.
@@ -104,6 +61,12 @@ const galleries = {
     { src: "images/web/formforge-konto-suur.webp", cap: "Kasutajakonto" },
     { src: "images/web/formforge-ekraanid-suur.webp", cap: "Eesmärgipõhised kategoorialehed ja tootelehed" },
     { src: "images/web/formforge-figma-suur.webp", cap: "Figma fail: ostu- ja kontovaated" },
+  ],
+  speech: [
+    { src: "images/web/speech-kaustad-suur.webp", cap: "Kaustad: loomine, muutmine ja kustutamine" },
+    { src: "images/web/speech-markmed-suur.webp", cap: "Kõik märkmed ja kausta valik redaktoris" },
+    { src: "images/web/speech-seaded-suur.webp", cap: "Seaded, eksport ja import" },
+    { src: "images/web/speech-detail-suur.webp", cap: "Märkme detailvaade: tõlge ja varundus" },
   ],
   reel: [
     { src: "images/web/reel-avaleht-suur.webp", cap: "Avaleht" },
@@ -215,61 +178,6 @@ copyBtn.addEventListener("click", async () => {
   }
 });
 
-// ---------- Koodiaken, mis kirjutab ennast ise ----------
-// Muuda teksti siin. Iga rida: [värviklass, tekst]
-//   k = märksõna (oranž), s = tekst (roheline), p = omadus (lilla), c = kommentaar, "" = tavaline
-const codeTokens = [
-  ["c", "// natuke minust\n"],
-  ["k", "const "], ["", "merili = {\n"],
-  ["p", "  roll"], ["", ": "], ["s", "\"veebiarendaja & UI/UX\""], ["", ",\n"],
-  ["p", "  kool"], ["", ": "], ["s", "\"TLÜ, informaatika\""], ["", ",\n"],
-  ["p", "  suund"], ["", ": "], ["s", "\"digimeedia\""], ["", ",\n"],
-  ["p", "  kursus"], ["", ": "], ["k", "3"], ["", ",\n"],
-  ["p", "  lemmikud"], ["", ": ["], ["s", "\"Figma\""], ["", ", "], ["s", "\"CSS\""], ["", ", "], ["s", "\"JS\""], ["", "],\n"],
-  ["p", "  otsinPraktikat"], ["", ": "], ["k", "true"], ["", ",\n"],
-  ["", "};\n\n"],
-  ["k", "if "], ["", "(merili.otsinPraktikat) {\n"],
-  ["", "  kirjuta("], ["s", "\"tiikmerili@gmail.com\""], ["", ");\n"],
-  ["", "}"],
-];
-
-const typedEl = document.getElementById("typed");
-const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-function renderTokens(charCount) {
-  let html = "";
-  let left = charCount;
-  for (const [cls, text] of codeTokens) {
-    if (left <= 0) break;
-    const part = escapeHtml(text.slice(0, left));
-    html += cls ? `<span class="${cls}">${part}</span>` : part;
-    left -= text.length;
-  }
-  typedEl.innerHTML = html;
-}
-
-const totalChars = codeTokens.reduce((n, [, t]) => n + t.length, 0);
-
-function startTyping() {
-  if (reduceMotion) return renderTokens(totalChars);
-  let i = 0;
-  (function step() {
-    i++;
-    renderTokens(i);
-    if (i < totalChars) setTimeout(step, 18 + Math.random() * 40);
-  })();
-}
-
-const editorObserver = new IntersectionObserver(
-  (entries) => {
-    if (!entries[0].isIntersecting) return;
-    startTyping();
-    editorObserver.disconnect();
-  },
-  { threshold: 0.4 }
-);
-editorObserver.observe(document.querySelector(".editor"));
-
 // ---------- Jooksurada: lehe kerimine = 800 m ----------
 const track = document.getElementById("track");
 const trackFill = document.getElementById("trackFill");
@@ -312,3 +220,48 @@ window.addEventListener(
 window.addEventListener("resize", updateTrack);
 updateTrack();
 track.classList.remove("is-moving");
+
+// ---------- Avalehe kleebised: lohistamine ----------
+const stage = document.getElementById("stage");
+let topZ = 30;
+
+stage.querySelectorAll(".sticker-item").forEach((el) => {
+  let startX = 0, startY = 0, baseX = 0, baseY = 0, moved = false;
+
+  el.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    el.setPointerCapture(e.pointerId);
+    startX = e.clientX;
+    startY = e.clientY;
+    baseX = parseFloat(el.style.getPropertyValue("--dx")) || 0;
+    baseY = parseFloat(el.style.getPropertyValue("--dy")) || 0;
+    moved = false;
+    el.classList.add("is-dragging");
+    el.style.zIndex = ++topZ;
+  });
+
+  el.addEventListener("pointermove", (e) => {
+    if (!el.classList.contains("is-dragging")) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    el.style.setProperty("--dx", `${baseX + dx}px`);
+    el.style.setProperty("--dy", `${baseY + dy}px`);
+  });
+
+  const end = () => {
+    if (!el.classList.contains("is-dragging")) return;
+    el.classList.remove("is-dragging");
+    if (moved) {
+      el.classList.add("was-dragged");
+      stage.classList.add("is-played");
+    }
+  };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+
+  // Kui kleebist lohistati, ei ava see linki
+  el.addEventListener("click", (e) => {
+    if (moved) e.preventDefault();
+  });
+});

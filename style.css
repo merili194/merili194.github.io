@@ -100,7 +100,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   transition: background .3s, color .3s;
 }
 .nav__cv:hover { background: var(--accent); color: var(--paper); }
-.nav__clock { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .nav__burger {
   display: none;
@@ -125,8 +124,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 8rem var(--pad) 3.5rem;
+  padding: 6.5rem var(--pad) 3rem;
+  overflow: hidden;
 }
 
 .hero__kicker {
@@ -150,7 +149,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 
 .hero__title {
-  font-size: clamp(3.2rem, 9.6vw, 9.4rem);
+  font-size: clamp(3.2rem, 7.6vw, 8rem);
   font-weight: 600;
   line-height: .92;
   letter-spacing: -.045em;
@@ -164,14 +163,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 .hero__title .accent { color: var(--accent); }
 
-.hero__bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  margin-top: 3rem;
-}
-.hero__intro { max-width: 34rem; font-size: 1.1rem; color: #3A3733; }
+.hero__intro { max-width: 30rem; font-size: 1.05rem; color: #3A3733; }
 
 /* Pöörlev märk */
 .badge {
@@ -207,31 +199,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 .badge:hover .badge__arrow { transform: translateY(4px); }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-/* =========================================================
-   JOOKSEV RIBA
-   ========================================================= */
-.marquee {
-  overflow: hidden;
-  background: var(--accent);
-  color: var(--paper);
-  padding: 1.1rem 0;
-  transform: rotate(-1.5deg);
-  margin: 1rem -2rem 0;
-}
-.marquee__track {
-  display: flex;
-  width: max-content;
-  gap: 2.2rem;
-  align-items: center;
-  animation: marquee 32s linear infinite;
-  font-size: clamp(1.4rem, 3vw, 2.3rem);
-  font-weight: 600;
-  letter-spacing: -.02em;
-  white-space: nowrap;
-}
-.marquee__track i { font-style: normal; font-size: .8em; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* =========================================================
    SEKTSIOONID
@@ -289,9 +256,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   height: 94%;
   object-fit: contain;
   object-position: center bottom;
+  filter: grayscale(1) contrast(1.08) brightness(1.02);
   transition: transform .8s var(--ease);
 }
 .about__photo:hover .photo-frame img { transform: translateY(-8px) scale(1.02); }
+.photo-frame img { transition: transform .8s var(--ease), filter .8s var(--ease); }
 .photo-placeholder {
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -639,13 +608,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   letter-spacing: -.03em;
 }
 .wall__head p { color: var(--muted); font-size: .92rem; }
-.wall__head a {
-  font-size: .92rem;
-  font-weight: 600;
-  border-bottom: 1.5px solid var(--accent);
-  transition: color .3s;
-}
-.wall__head a:hover { color: var(--accent); }
+.wall__head { align-items: center; }
+.insta-btn { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.insta-btn:hover { background: var(--ink); border-color: var(--ink); }
 
 .wall__row {
   display: flex;
@@ -720,30 +685,13 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 .skills__grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(3rem, 7vw, 7rem);
-  align-items: center;
+  align-items: start;
 }
+.skills .skill-groups { gap: 2.2rem; padding-top: .6rem; }
 .skills__info > p { color: #CFC9BD; max-width: 32rem; }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin: 3rem 0;
-  padding: 2rem 0;
-  border-top: 1px solid #3A3733;
-  border-bottom: 1px solid #3A3733;
-}
-.stats dt {
-  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-  font-weight: 600;
-  letter-spacing: -.04em;
-  line-height: 1;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.stats dd { color: #A8A296; font-size: .9rem; margin-top: .4rem; }
 
 .skill-groups { display: grid; gap: 1.4rem; }
 .skill-groups h3 {
@@ -763,55 +711,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   transition: background .3s, color .3s, border-color .3s;
 }
 .chips li:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-
-/* Koodiaken */
-.editor {
-  width: 100%;
-  max-width: 520px;
-  justify-self: center;
-  border-radius: 14px;
-  background: #0E0D0C;
-  border: 1px solid #3A3733;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 255, .35);
-  transform: rotate(2deg);
-  transition: transform .6s var(--ease);
-  overflow: hidden;
-}
-.editor.reveal.is-in { transform: rotate(2deg); }
-.editor:hover,
-.editor.reveal.is-in:hover { transform: rotate(0deg) translateY(-6px); }
-.editor__bar {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: .8rem 1rem;
-  border-bottom: 1px solid #2A2826;
-}
-.editor__dots { display: flex; gap: 6px; }
-.editor__dots i { width: 11px; height: 11px; border-radius: 50%; background: #3A3733; }
-.editor__dots i:first-child { background: var(--accent); }
-.editor__file { font-family: "JetBrains Mono", monospace; font-size: .8rem; color: #A8A296; }
-.editor__code {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: .9rem;
-  line-height: 1.75;
-  padding: 1.4rem 1.4rem 1.8rem;
-  min-height: 22rem;
-  color: #E8E3D9;
-  white-space: pre-wrap;
-}
-.editor__code .k { color: var(--accent); }
-.editor__code .s { color: #C9D6C3; }
-.editor__code .p { color: #D8CFE6; }
-.editor__code .c { color: #6E6A63; font-style: italic; }
-.editor__caret {
-  display: inline-block;
-  width: .55em; height: 1.1em;
-  background: var(--accent);
-  vertical-align: text-bottom;
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
 
 /* ---------- KONTAKT ---------- */
 .contact { background: var(--ink); color: var(--paper); padding-top: 2rem; }
@@ -902,8 +801,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 
 @media (max-width: 720px) {
-  .nav__clock { display: none; }
-  .nav__burger { display: block; }
+    .nav__burger { display: block; }
   .nav__links {
     position: fixed;
     inset: 0;
@@ -921,11 +819,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   }
   .nav__links.is-open { clip-path: inset(0 0 0 0); }
 
-  .hero__bottom { flex-direction: column; align-items: flex-start; }
-  .badge { width: 110px; height: 110px; align-self: flex-end; }
+  .badge { width: 104px; height: 104px; }
 
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stats div:last-child { grid-column: span 2; }
 }
 
 /* Kui kasutaja on animatsioonid välja lülitanud */
@@ -944,12 +839,8 @@ body.menu-open .nav { backdrop-filter: none; -webkit-backdrop-filter: none; back
    ========================================================= */
 .skills .section__label span,
 .skills .section__title em,
-.stats dt,
-.editor__code .k,
 .contact .section__label span,
 .contact__arrow { color: var(--accent-light); }
-.editor__dots i:first-child,
-.editor__caret { background: var(--accent-light); }
 .contact__mail { background-image: linear-gradient(var(--accent-light), var(--accent-light)); }
 .footer a:hover { color: var(--accent-light); }
 
@@ -1015,25 +906,6 @@ body.menu-open .nav { backdrop-filter: none; -webkit-backdrop-filter: none; back
 body.menu-open .track { opacity: 0; }
 
 /* =========================================================
-   KOGEMUS JA HARIDUS
-   ========================================================= */
-.cv {
-  display: grid;
-  gap: clamp(3rem, 6vw, 4.5rem);
-  margin-top: clamp(4rem, 9vw, 7rem);
-}
-.cv__title {
-  font-size: .85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--muted);
-  margin-bottom: 1rem;
-}
-.cv .timeline { margin-top: 0; }
-.timeline__item { grid-template-columns: 9rem 1.2fr 1.5fr; }
-
-/* =========================================================
    LOE LÄHEMALT (projektide lood)
    ========================================================= */
 .more {
@@ -1095,4 +967,289 @@ body.menu-open .track { opacity: 0; }
 }
 @media (max-width: 560px) {
   .more__body div { grid-template-columns: 1fr; gap: .3rem; }
+}
+
+/* =========================================================
+   TELEFONID (mobiilirakenduse projekt)
+   ========================================================= */
+.case--phones { grid-template-columns: 5fr 7fr; }
+@media (max-width: 900px) { .case--phones { grid-template-columns: 1fr; } }
+.phones {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(.6rem, 1.6vw, 1.2rem);
+  padding: 1.5rem clamp(0rem, 2vw, 1.5rem);
+}
+.phone {
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fff;
+  border: 5px solid var(--ink);
+  box-shadow: 0 30px 50px -30px rgba(22, 21, 20, .5);
+  transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top;
+}
+.phone:nth-child(1) { transform: rotate(-3deg) translateY(1rem); }
+.phone:nth-child(3) { transform: rotate(3deg) translateY(1rem); }
+.phone--main { box-shadow: 0 40px 70px -30px rgba(0, 0, 255, .35); }
+.phone:hover { transform: translateY(-8px) rotate(0); }
+.phone--main:hover { transform: translateY(-8px); }
+
+@media (max-width: 560px) {
+  .phone { border-width: 3px; border-radius: 16px; }
+}
+
+
+/* =========================================================
+   AVALEHE LAVA: suur nimi, käsitsi joon ja kleebised
+   ========================================================= */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: clamp(380px, 58svh, 640px);
+  display: grid;
+  place-items: center;
+  margin: .5rem 0 1.5rem;
+}
+
+/* Nimi */
+.name {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  line-height: .82;
+  font-weight: 700;
+  letter-spacing: -.06em;
+  text-align: center;
+  user-select: none;
+}
+.name__first { font-size: clamp(5rem, 19vw, 19rem); }
+.name__last {
+  font-size: clamp(4.4rem, 15vw, 15rem);
+  justify-self: end;
+  margin: -.12em -.04em 0 0;
+}
+.name__last em { color: var(--accent); letter-spacing: -.02em; font-weight: 400; }
+.name__role {
+  justify-self: start;
+  margin: -.2em 0 0 .4em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2.2vw, 2rem);
+  letter-spacing: 0;
+  color: var(--ink);
+}
+/* i-tähed: oma täpp, mis on sinine ja hüppab */
+.name .i { position: relative; display: inline-block; }
+.name .i b {
+  position: absolute;
+  left: 50%;
+  top: .045em;
+  width: .145em; height: .145em;
+  margin-left: -.0725em;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dotHop 1.4s 1.2s var(--ease) both;
+}
+.name .i + .i b { animation-delay: .25s; }
+.name .i:nth-of-type(2) b { animation-delay: .18s; }
+@keyframes dotHop {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-.2em); }
+  55% { transform: translateY(0); }
+  72% { transform: translateY(-.05em); }
+}
+
+/* Käsitsi joon, mis joonistub */
+.scribble {
+  position: absolute;
+  inset: 0;
+  translate: 0 18px; /* joon veidi allapoole, et see ei jääks teksti alla */
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+.scribble path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.6s .5s cubic-bezier(.6, .1, .2, 1) forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Kleebised */
+.sticker-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 3;
+  rotate: var(--rot);
+  translate: var(--dx, 0) var(--dy, 0);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: bob var(--d, 7s) ease-in-out infinite;
+  transition: scale .3s var(--ease), rotate .3s var(--ease), box-shadow .3s, opacity .6s;
+}
+.sticker-item:hover { scale: 1.05; }
+.sticker-item.is-dragging {
+  cursor: grabbing;
+  scale: 1.08;
+  rotate: 0deg;
+  animation-play-state: paused;
+  z-index: 20;
+}
+.sticker-item.was-dragged { animation: none; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.polaroid {
+  width: var(--w);
+  min-width: 110px;
+  padding: .5rem .5rem 0;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(22,21,20,.06), 0 24px 40px -24px rgba(22, 21, 20, .55);
+}
+.polaroid img { display: block; width: 100%; height: auto; pointer-events: none; }
+.polaroid--wide img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.polaroid__cap {
+  display: block;
+  padding: .45rem .1rem .55rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(.85rem, 1.1vw, 1.05rem);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 70px; height: 24px;
+  margin-left: -35px;
+  background: rgba(220, 214, 200, .75);
+  rotate: -4deg;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.tape--right { left: auto; right: -14px; margin: 0; rotate: 38deg; }
+
+.phone-sticker {
+  width: var(--w);
+  min-width: 70px;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 40px -24px rgba(0, 0, 255, .5);
+}
+.phone-sticker img { display: block; width: 100%; height: auto; pointer-events: none; }
+
+.chip {
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  font-size: clamp(.85rem, 1.15vw, 1.05rem);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 24px -14px rgba(22, 21, 20, .5);
+}
+.chip--blue { background: var(--accent); color: var(--paper); }
+.chip--ink { background: var(--ink); color: var(--paper); font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; }
+.chip--paper { background: #fff; color: var(--ink); }
+.chip--dashed { background: var(--paper); color: var(--accent); border: 2px dashed var(--accent); box-shadow: none; }
+.star {
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stage__hint {
+  position: absolute;
+  right: 22%;
+  top: 6%;
+  z-index: 3;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--muted);
+  rotate: -4deg;
+  opacity: 0;
+  animation: hintIn .8s 3s var(--ease) forwards;
+  transition: opacity .5s;
+}
+.stage.is-played .stage__hint { opacity: 0 !important; animation: none; }
+@keyframes hintIn { to { opacity: 1; } }
+
+/* Alumine rida */
+.hero__foot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.hero__tagline {
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+.hero__tagline em { color: var(--accent); }
+.hero__foot .hero__intro { justify-self: center; }
+.hero__more {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 600;
+  padding-bottom: .3rem;
+  border-bottom: 1.5px solid var(--ink);
+  transition: color .3s, border-color .3s;
+  white-space: nowrap;
+}
+.hero__more span { color: var(--accent); transition: transform .4s var(--ease); }
+.hero__more:hover { color: var(--accent); border-color: var(--accent); }
+.hero__more:hover span { transform: translateY(4px); }
+
+@media (max-width: 900px) {
+  .hero__foot { grid-template-columns: 1fr auto; }
+  .hero__foot .hero__intro { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .stage__hint { display: none; }
+}
+@media (max-width: 560px) {
+  .hero { padding-top: 6rem; }
+  .stage { min-height: 360px; }
+  .hide-sm { display: none; }
+  .polaroid { padding: .3rem .3rem 0; min-width: 92px; }
+  .polaroid__cap { font-size: .72rem; padding: .3rem 0 .35rem; }
+  .tape { width: 44px; height: 16px; margin-left: -22px; top: -8px; }
+  .phone-sticker { border-width: 3px; border-radius: 12px; min-width: 54px; }
+  .chip { padding: .4rem .8rem; }
+
+  /* Telefonis: suurem nimi, kleebised servadesse */
+  .stage { min-height: 470px; }
+  .name__first { font-size: 25vw; }
+  .name__last { font-size: 21vw; }
+  .name__role { font-size: 1rem; margin-top: .2em; }
+  .s-poster  { --x: 66% !important; --y: -4% !important; --w: 29% !important; }
+  .s-phone   { --x: 4% !important; --y: 2% !important; --w: 17% !important; }
+  .s-kringel { --x: 56% !important; --y: 74% !important; --w: 42% !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scribble path { stroke-dashoffset: 0; }
 }
