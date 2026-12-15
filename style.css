@@ -302,14 +302,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   margin-bottom: 2rem;
 }
 .about__lead em { color: var(--accent); }
-.about__quote {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1.2;
-  color: var(--ink) !important;
-  margin-top: 2rem !important;
-}
 .about__handle { font-size: .95rem; color: var(--muted) !important; }
 .about__handle a { color: var(--ink); border-bottom: 1.5px solid var(--accent); }
 .about__handle span { margin: 0 .4rem; }
@@ -1134,4 +1126,34 @@ body.menu-open .track { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scribble path { stroke-dashoffset: 0; }
+}
+
+/* =========================================================
+   TELEFONI PARANDUSED (viimased, et need kehtiksid kindlalt)
+   ========================================================= */
+.scribble--m { display: none; }
+
+@media (max-width: 560px) {
+  /* Avaleht */
+  .hero { min-height: 88svh; padding-bottom: 2.5rem; }
+  .stage { min-height: 0; margin: 2rem 0 2.5rem; }
+  .name__first { font-size: 30vw; }
+  .name__last { font-size: 25vw; margin: 0 -.02em 0 0; }
+  .name__role { font-size: 1.05rem; margin: .35em 0 0 .1em; }
+  .scribble--d { display: none; }
+  .scribble--m { display: block; translate: 0 34px; }
+
+  /* Tugevused: üks veerg, väiksemad kaardid */
+  .strengths__list { grid-template-columns: 1fr; gap: .8rem; }
+  .strengths__list li { padding: 1.3rem 1.4rem; }
+  .strengths__list h4 { margin: 1rem 0 .4rem; font-size: 1.2rem; }
+
+  /* Kultuuriklubi pealkiri: nupp eraldi reale */
+  .wall__head { grid-template-columns: 1fr; gap: .5rem; }
+  .wall__head p { grid-row: auto; }
+  .wall__head .insta-btn { justify-self: start; margin-top: .4rem; }
+
+  /* E-post mahub ühele reale */
+  .contact__mail { font-size: 8.4vw; white-space: nowrap; letter-spacing: -.04em; }
+  .contact__arrow { display: none; }
 }
